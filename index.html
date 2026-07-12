@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capybara Tea | ชาไข่มุกคาปิบาร่า</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F7EAD9;
+    --cream-deep:#F0DCC2;
+    --blob-1:#E9B47C;
+    --blob-2:#DE9A57;
+    --blob-3:#D9873F;
+    --brown-ink:#4A3226;
+    --brown-soft:#8A6952;
+    --gold:#F2B537;
+    --gold-deep:#E0952A;
+    --tea-brown:#8B5A3C;
+    --tea-dark:#4E2E1D;
+    --pearl:#2B1B14;
+    --pink-blush:#F3C6B4;
+    --white-card:#FFFBF4;
+    --shadow-soft: 0 10px 30px rgba(74,50,38,0.12);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Mali', cursive;
+    background:var(--cream);
+    color:var(--brown-ink);
+    overflow-x:hidden;
+  }
+  .eyebrow{
+    font-family:'Prompt', sans-serif;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    font-size:.72rem;
+    font-weight:600;
+    color:var(--gold-deep);
+  }
+  h1,h2,h3{ font-family:'Mali', cursive; font-weight:700; }
+  a{ text-decoration:none; color:inherit; }
+  img{ max-width:100%; display:block; }
+  button{ font-family:'Prompt', sans-serif; cursor:pointer; border:none; }
+
+  /* ============ NAV ============ */
+  header{
+    position:sticky; top:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 6vw;
+    background:rgba(247,234,217,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(74,50,38,0.06);
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-size:1.35rem; font-weight:700; color:var(--brown-ink);
+  }
+  .logo .dot{
+    width:34px; height:34px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, var(--gold), var(--blob-3));
+    display:inline-flex; align-items:center; justify-content:center;
+    font-size:1rem;
+  }
+  nav ul{ list-style:none; display:flex; gap:36px; font-family:'Prompt',sans-serif; font-weight:500; font-size:.95rem; }
+  nav a{ position:relative; padding:4px 0; transition:color .25s; }
+  nav a:hover{ color:var(--gold-deep); }
+  nav a::after{
+    content:''; position:absolute; left:0; bottom:-4px; width:0; height:2px;
+    background:var(--gold-deep); transition:width .25s;
+  }
+  nav a:hover::after{ width:100%; }
+  .nav-cta{
+    font-family:'Prompt', sans-serif; font-weight:600; font-size:.85rem;
+    background:var(--brown-ink); color:var(--cream);
+    padding:10px 22px; border-radius:999px;
+    box-shadow:var(--shadow-soft);
+    transition:transform .2s, background .2s;
+  }
+  .nav-cta:hover{ transform:translateY(-2px); background:var(--tea-dark); }
+  .burger{ display:none; }
+
+  /* ============ HERO ============ */
+  .hero{
+    position:relative;
+    min-height:640px;
+    display:flex; align-items:center;
+    overflow:hidden;
+    padding:0 6vw;
+  }
+  .hero-blob{
+    position:absolute; inset:0; z-index:0;
+  }
+  .hero-inner{
+    position:relative; z-index:2;
+    display:grid; grid-template-columns:1fr 1fr; align-items:center;
+    width:100%; gap:20px;
+  }
+  .hero-copy{ max-width:480px; }
+  .hero-copy .eyebrow{ color:var(--tea-dark); opacity:.75; }
+  .hero-copy h2.mood{
+    font-size:2.1rem; line-height:1.35; margin:14px 0 8px;
+    color:var(--tea-dark);
+  }
+  .hero-copy .brandline{
+    font-size:1rem; color:var(--brown-soft); margin-bottom:26px;
+  }
+  .hero-btns{ display:flex; gap:14px; }
+  .btn-primary{
+    font-family:'Prompt', sans-serif; font-weight:600; font-size:.95rem;
+    background:var(--gold-deep); color:#fff;
+    padding:14px 30px; border-radius:999px;
+    box-shadow:0 8px 22px rgba(224,149,42,0.4);
+    transition:transform .2s;
+  }
+  .btn-primary:hover{ transform:translateY(-3px); }
+  .btn-ghost{
+    font-family:'Prompt', sans-serif; font-weight:600; font-size:.95rem;
+    background:transparent; color:var(--tea-dark);
+    padding:14px 26px; border-radius:999px; border:2px solid var(--tea-dark);
+    transition:all .2s;
+  }
+  .btn-ghost:hover{ background:var(--tea-dark); color:#fff; }
+
+  .hero-right{ position:relative; display:flex; justify-content:center; align-items:flex-end; height:100%;}
+  .hero-title{
+    position:absolute; top:8%; left:50%; transform:translateX(-50%);
+    font-size:2.6rem; white-space:nowrap; color:var(--tea-dark);
+    text-shadow:0 3px 0 rgba(255,255,255,0.4);
+  }
+  .cup-wrap{ position:relative; width:230px; margin-top:90px; animation:float 5s ease-in-out infinite; }
+  @keyframes float{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-14px);} }
+
+  .capy-wrap{
+    position:absolute; left:-4%; bottom:-6%; width:250px; z-index:3;
+    animation:sway 6s ease-in-out infinite;
+  }
+  @keyframes sway{ 0%,100%{ transform:rotate(-1.5deg);} 50%{ transform:rotate(1.5deg);} }
+
+  .dot-scatter circle{ fill:var(--cream-deep); opacity:.55; }
+
+  /* ============ SECTION WRAPPERS ============ */
+  section{ padding:100px 6vw; position:relative; }
+  .section-head{ text-align:center; max-width:640px; margin:0 auto 56px; }
+  .section-head h2{ font-size:2.3rem; color:var(--tea-dark); margin-top:10px; }
+  .section-head p{ font-family:'Prompt',sans-serif; color:var(--brown-soft); margin-top:12px; font-size:.98rem; }
+
+  /* ============ STORY ============ */
+  .story{ background:var(--white-card); border-radius:48px; margin:0 4vw; box-shadow:var(--shadow-soft);}
+  .story-grid{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:60px; align-items:center; max-width:1100px; margin:0 auto;}
+  .story-art{ position:relative; }
+  .story-blob{ width:100%; border-radius:50% 50% 48% 52% / 55% 48% 52% 45%; background:linear-gradient(140deg,var(--blob-1),var(--gold)); aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; }
+  .story-text .eyebrow{ color:var(--gold-deep); }
+  .story-text h2{ font-size:2.1rem; margin:12px 0 18px; color:var(--tea-dark); }
+  .story-text p{ font-family:'Prompt',sans-serif; color:var(--brown-soft); line-height:1.85; font-size:.98rem; margin-bottom:14px;}
+  .story-stats{ display:flex; gap:34px; margin-top:26px; }
+  .stat b{ display:block; font-family:'Mali'; font-size:1.6rem; color:var(--tea-dark); }
+  .stat span{ font-family:'Prompt',sans-serif; font-size:.78rem; color:var(--brown-soft); }
+
+  /* ============ MENU / SHOP ============ */
+  .menu-tabs{ display:flex; gap:10px; justify-content:center; margin-bottom:46px; flex-wrap:wrap; }
+  .tab{
+    font-family:'Prompt',sans-serif; font-weight:500; font-size:.85rem;
+    padding:10px 20px; border-radius:999px; background:var(--white-card);
+    border:1px solid rgba(74,50,38,0.1); color:var(--brown-soft);
+    transition:all .2s;
+  }
+  .tab.active, .tab:hover{ background:var(--tea-dark); color:var(--cream); border-color:var(--tea-dark);}
+
+  .menu-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:28px; max-width:1180px; margin:0 auto;
+  }
+  .card{
+    background:var(--white-card); border-radius:28px; padding:22px;
+    box-shadow:var(--shadow-soft); position:relative; overflow:hidden;
+    transition:transform .28s ease, box-shadow .28s ease;
+  }
+  .card:hover{ transform:translateY(-8px); box-shadow:0 20px 40px rgba(74,50,38,0.18); }
+  .card .badge{
+    position:absolute; top:16px; right:16px; font-family:'Prompt',sans-serif;
+    font-size:.68rem; font-weight:600; background:var(--gold); color:#5a3a10;
+    padding:5px 12px; border-radius:999px;
+  }
+  .card .badge.new{ background:var(--pink-blush); color:var(--tea-dark); }
+  .card-art{
+    width:100%; aspect-ratio:4/3; border-radius:20px; margin-bottom:16px;
+    display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(160deg, var(--cream-deep), var(--blob-1));
+  }
+  .card h3{ font-size:1.25rem; color:var(--tea-dark); }
+  .card .desc{ font-family:'Prompt',sans-serif; font-size:.82rem; color:var(--brown-soft); margin:8px 0 14px; line-height:1.6; min-height:38px;}
+  .card-foot{ display:flex; align-items:center; justify-content:space-between; }
+  .price{ font-family:'Prompt',sans-serif; font-weight:700; color:var(--gold-deep); font-size:1.05rem; }
+  .price small{ font-weight:400; color:var(--brown-soft); font-size:.72rem; }
+  .add-btn{
+    width:40px; height:40px; border-radius:50%; background:var(--tea-dark); color:#fff;
+    font-size:1.3rem; display:flex; align-items:center; justify-content:center;
+    transition:transform .2s, background .2s;
+  }
+  .add-btn:hover{ transform:rotate(90deg) scale(1.05); background:var(--gold-deep); }
+
+  /* ============ SIZE / PRICE TABLE ============ */
+  .sizes{
+    max-width:900px; margin:70px auto 0; background:var(--white-card);
+    border-radius:32px; padding:40px 48px; box-shadow:var(--shadow-soft);
+    display:grid; grid-template-columns:1.1fr 1fr; gap:40px; align-items:center;
+  }
+  .sizes h3{ color:var(--tea-dark); font-size:1.5rem; margin-bottom:14px; }
+  .sizes p{ font-family:'Prompt',sans-serif; color:var(--brown-soft); font-size:.9rem; line-height:1.7; }
+  .size-table{ font-family:'Prompt',sans-serif; font-size:.9rem; }
+  .size-row{ display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px dashed rgba(74,50,38,0.15); }
+  .size-row:last-child{ border-bottom:none; }
+  .size-row span:first-child{ color:var(--brown-ink); font-weight:500; }
+  .size-row span:last-child{ color:var(--gold-deep); font-weight:700; }
+
+  /* ============ CUSTOM ORDERS ============ */
+  .custom{ background:linear-gradient(120deg, var(--blob-3), var(--gold-deep)); border-radius:48px; margin:0 4vw; color:#fff; overflow:hidden; position:relative;}
+  .custom-grid{ display:grid; grid-template-columns:1fr 0.8fr; gap:40px; align-items:center; max-width:1100px; margin:0 auto; position:relative; z-index:2;}
+  .custom h2{ font-size:2.2rem; margin-bottom:16px; }
+  .custom p{ font-family:'Prompt',sans-serif; opacity:.92; line-height:1.8; margin-bottom:26px; font-size:.98rem;}
+  .custom-list{ list-style:none; font-family:'Prompt',sans-serif; font-size:.9rem; display:flex; flex-direction:column; gap:10px; margin-bottom:28px;}
+  .custom-list li::before{ content:'🧋  '; }
+  .btn-white{
+    font-family:'Prompt',sans-serif; font-weight:600; background:#fff; color:var(--tea-dark);
+    padding:14px 30px; border-radius:999px; display:inline-block;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15); transition:transform .2s;
+  }
+  .btn-white:hover{ transform:translateY(-3px); }
+  .custom-art{ display:flex; justify-content:center; }
+
+  /* ============ CONTACT / FOOTER ============ */
+  .contact{ text-align:center; }
+  .contact-form{
+    max-width:520px; margin:0 auto; background:var(--white-card); border-radius:28px;
+    padding:36px; box-shadow:var(--shadow-soft); display:flex; flex-direction:column; gap:14px;
+  }
+  .contact-form input, .contact-form textarea{
+    font-family:'Prompt',sans-serif; font-size:.9rem; padding:13px 16px;
+    border-radius:14px; border:1px solid rgba(74,50,38,0.15); background:var(--cream);
+    color:var(--brown-ink); outline:none; transition:border .2s;
+  }
+  .contact-form input:focus, .contact-form textarea:focus{ border-color:var(--gold-deep); }
+  .contact-form textarea{ resize:vertical; min-height:90px; font-family:'Prompt',sans-serif;}
+  .contact-form button{
+    font-family:'Prompt',sans-serif; font-weight:600; background:var(--tea-dark); color:#fff;
+    padding:14px; border-radius:14px; margin-top:6px; transition:background .2s;
+  }
+  .contact-form button:hover{ background:var(--gold-deep); }
+
+  footer{
+    background:var(--tea-dark); color:var(--cream); padding:50px 6vw 26px; margin-top:60px;
+  }
+  .footer-grid{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:30px; max-width:1180px; margin:0 auto 30px; }
+  .footer-brand{ max-width:280px; }
+  .footer-brand .logo{ color:var(--cream); margin-bottom:12px; }
+  .footer-brand p{ font-family:'Prompt',sans-serif; font-size:.82rem; opacity:.7; line-height:1.7;}
+  .footer-col h4{ font-family:'Prompt',sans-serif; font-size:.85rem; margin-bottom:14px; color:var(--gold); }
+  .footer-col ul{ list-style:none; display:flex; flex-direction:column; gap:9px; font-family:'Prompt',sans-serif; font-size:.82rem; opacity:.8;}
+  .footer-bottom{
+    text-align:center; font-family:'Prompt',sans-serif; font-size:.75rem; opacity:.55;
+    border-top:1px solid rgba(255,255,255,0.1); padding-top:20px; max-width:1180px; margin:0 auto;
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 980px){
+    nav, .nav-cta{ display:none; }
+    .burger{ display:block; font-size:1.6rem; }
+    .hero-inner, .story-grid, .custom-grid, .sizes{ grid-template-columns:1fr; }
+    .hero{ min-height:auto; padding-top:40px; padding-bottom:60px; }
+    .hero-title{ position:static; transform:none; margin-bottom:20px; text-align:center; font-size:2rem;}
+    .hero-right{ order:-1; }
+    .capy-wrap{ position:static; width:180px; margin:0 auto; }
+    .cup-wrap{ margin:10px auto 0; }
+    .menu-grid{ grid-template-columns:repeat(2,1fr); }
+    .story{ border-radius:32px; }
+  }
+  @media (max-width: 620px){
+    .menu-grid{ grid-template-columns:1fr; }
+    section{ padding:70px 6vw; }
+    .story-grid, .sizes, .custom{ padding:32px 24px; }
+    .custom-grid{ padding:0; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .cup-wrap, .capy-wrap{ animation:none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="logo"><span class="dot">🐹</span> Capybara Tea</div>
+  <nav>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#story">Our story</a></li>
+      <li><a href="#custom">Custom Orders</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <a href="#shop" class="nav-cta">สั่งเลย 🧋</a>
+  <div class="burger">☰</div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home" style="padding-top:20px;">
+  <svg class="hero-blob" viewBox="0 0 1400 700" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,0 H650 C500,90 380,180 430,300 C480,420 680,430 680,560 C680,660 520,700 380,700 H0 Z" fill="var(--blob-1)"/>
+    <path d="M700,700 C780,600 950,640 1020,560 C1090,480 1000,400 1080,330 C1160,260 1300,300 1400,260 V700 Z" fill="var(--blob-2)"/>
+    <g class="dot-scatter">
+      <circle cx="120" cy="90" r="14"/><circle cx="230" cy="150" r="10"/><circle cx="330" cy="90" r="9"/>
+      <circle cx="150" cy="330" r="12"/><circle cx="290" cy="380" r="9"/><circle cx="90" cy="440" r="11"/>
+      <circle cx="1050" cy="480" r="12"/><circle cx="1160" cy="530" r="9"/><circle cx="1250" cy="460" r="10"/>
+      <circle cx="1000" cy="590" r="9"/>
+    </g>
+  </svg>
+
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">Thai Milk Tea &middot; Bubble Tea &middot; Since your bad day</p>
+      <h2 class="mood">When you sad,<br>Thai tea can help you</h2>
+      <p class="brandline">ชาไข่มุกโฮมเมด ชงสดทุกแก้ว หวานน้อยได้ หวานมากได้ เลือกท็อปปิ้งได้เอง — คาปิบาร่าเลือกให้แล้วว่าแก้วไหนอร่อยที่สุด</p>
+      <div class="hero-btns">
+        <a href="#shop" class="btn-primary">ดูเมนูทั้งหมด</a>
+        <a href="#story" class="btn-ghost">เรื่องราวของเรา</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-title">Capybara Tea</div>
+
+      <!-- boba cup illustration -->
+      <div class="cup-wrap">
+        <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="100" cy="40" rx="46" ry="8" fill="var(--tea-dark)"/>
+          <rect x="94" y="4" width="8" height="46" rx="4" fill="#cfd8dc"/>
+          <path d="M58,44 h84 l-10,180 a12,12 0 0 1 -12,10 h-40 a12,12 0 0 1 -12,-10 Z" fill="#fdf6ea" stroke="#e7d6bb" stroke-width="2"/>
+          <path d="M64,60 h72 l-8,158 a10,10 0 0 1 -10,9 h-36 a10,10 0 0 1 -10,-9 Z" fill="var(--tea-brown)" opacity="0.9"/>
+          <path d="M64,60 h72 l-2,34 c-14,10 -56,10 -68,0 Z" fill="#e8c79a" opacity="0.6"/>
+          <g fill="var(--pearl)">
+            <circle cx="80" cy="205" r="7"/><circle cx="96" cy="215" r="7"/><circle cx="112" cy="203" r="7"/>
+            <circle cx="126" cy="216" r="7"/><circle cx="88" cy="228" r="7"/><circle cx="106" cy="230" r="7"/>
+            <circle cx="120" cy="228" r="6"/>
+          </g>
+          <rect x="122" y="8" width="10" height="70" rx="5" fill="#e9e2d3" transform="rotate(8 127 43)"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- capybara mascot -->
+  <div class="capy-wrap">
+    <svg viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="150" cy="220" rx="130" ry="20" fill="rgba(74,50,38,0.08)"/>
+      <!-- body -->
+      <ellipse cx="150" cy="160" rx="110" ry="80" fill="#B08A63"/>
+      <ellipse cx="150" cy="175" rx="90" ry="55" fill="#C7A47B"/>
+      <!-- head -->
+      <ellipse cx="90" cy="105" rx="62" ry="52" fill="#B08A63"/>
+      <ellipse cx="90" cy="118" rx="46" ry="34" fill="#CBA97F"/>
+      <!-- ears -->
+      <circle cx="48" cy="66" r="14" fill="#8A6952"/>
+      <circle cx="118" cy="58" r="13" fill="#8A6952"/>
+      <!-- eyes -->
+      <circle cx="66" cy="100" r="6" fill="#3A2A1E"/>
+      <circle cx="108" cy="96" r="6" fill="#3A2A1E"/>
+      <circle cx="68" cy="98" r="1.6" fill="#fff"/>
+      <circle cx="110" cy="94" r="1.6" fill="#fff"/>
+      <!-- nose -->
+      <ellipse cx="58" cy="122" rx="14" ry="10" fill="#5E4534"/>
+      <!-- cheeks -->
+      <circle cx="86" cy="122" r="9" fill="#E3A98B" opacity="0.6"/>
+      <circle cx="118" cy="118" r="8" fill="#E3A98B" opacity="0.5"/>
+      <!-- legs -->
+      <ellipse cx="90" cy="222" rx="16" ry="10" fill="#8A6952"/>
+      <ellipse cx="200" cy="224" rx="18" ry="10" fill="#8A6952"/>
+      <!-- sunflower in paws -->
+      <g transform="translate(150,150)">
+        <line x1="0" y1="0" x2="10" y2="80" stroke="#5B8C3A" stroke-width="6" stroke-linecap="round"/>
+        <g transform="translate(4,-4)">
+          <g fill="#F2B537">
+            <ellipse cx="0" cy="-24" rx="9" ry="16"/>
+            <ellipse cx="17" cy="-17" rx="9" ry="16" transform="rotate(45 17 -17)"/>
+            <ellipse cx="24" cy="0" rx="9" ry="16" transform="rotate(90 24 0)"/>
+            <ellipse cx="17" cy="17" rx="9" ry="16" transform="rotate(135 17 17)"/>
+            <ellipse cx="0" cy="24" rx="9" ry="16" transform="rotate(180 0 24)"/>
+            <ellipse cx="-17" cy="17" rx="9" ry="16" transform="rotate(-135 -17 17)"/>
+            <ellipse cx="-24" cy="0" rx="9" ry="16" transform="rotate(-90 -24 0)"/>
+            <ellipse cx="-17" cy="-17" rx="9" ry="16" transform="rotate(-45 -17 -17)"/>
+          </g>
+          <circle cx="0" cy="0" r="12" fill="#7A4A22"/>
+        </g>
+      </g>
+      <!-- paws holding stem -->
+      <ellipse cx="150" cy="168" rx="12" ry="9" fill="#CBA97F"/>
+      <ellipse cx="168" cy="172" rx="12" ry="9" fill="#CBA97F"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ============ OUR STORY ============ -->
+<section class="story" id="story">
+  <div class="story-grid">
+    <div class="story-art">
+      <div class="story-blob">
+        <svg width="70%" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="100" cy="100" r="70" fill="#fdf6ea" opacity="0.9"/>
+          <text x="100" y="115" font-size="70" text-anchor="middle">🐹</text>
+        </svg>
+      </div>
+    </div>
+    <div class="story-text">
+      <p class="eyebrow">Our Story</p>
+      <h2>เริ่มจากแก้วเดียว<br>ในวันที่แย่ที่สุด</h2>
+      <p>Capybara Tea เริ่มต้นจากร้านเล็ก ๆ ริมทาง ที่อยากให้ทุกคนได้พักใจสักครู่ระหว่างวันที่วุ่นวาย เราเลือกใบชาคุณภาพดี ต้มไข่มุกสดใหม่ทุกเช้า และตั้งใจชงทุกแก้วด้วยความใส่ใจ เหมือนที่คาปิบาร่านั่งแช่น้ำอุ่นอย่างสบายใจ</p>
+      <p>ไม่ว่าวันนี้จะเหนื่อยแค่ไหน เราอยากให้ชาไข่มุกแก้วโปรดของคุณเป็นเหมือนเพื่อนที่รอต้อนรับคุณเสมอ</p>
+      <div class="story-stats">
+        <div class="stat"><b>30+</b><span>รสชาติให้เลือก</span></div>
+        <div class="stat"><b>100%</b><span>ไข่มุกสดทุกวัน</span></div>
+        <div class="stat"><b>4.9★</b><span>รีวิวจากลูกค้า</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SHOP / MENU ============ -->
+<section id="shop">
+  <div class="section-head">
+    <p class="eyebrow">Shop</p>
+    <h2>เมนูขายดีของคาปิบาร่า</h2>
+    <p>หลากหลายรสชาติ หลายราคา เลือกความหวาน ระดับน้ำแข็ง และท็อปปิ้งได้เอง</p>
+  </div>
+
+  <div class="menu-tabs">
+    <span class="tab active">ทั้งหมด</span>
+    <span class="tab">ชานม</span>
+    <span class="tab">ชาผลไม้</span>
+    <span class="tab">ชีสโฟม</span>
+    <span class="tab">ไม่มีคาเฟอีน</span>
+  </div>
+
+  <div class="menu-grid">
+
+    <div class="card">
+      <span class="badge">ขายดี</span>
+      <div class="card-art"><span style="font-size:3.6rem">🧋</span></div>
+      <h3>ไทยที ไข่มุก</h3>
+      <p class="desc">ชาไทยหอมเข้ม ตัดกับไข่มุกเคี้ยวหนึบ สูตรต้นตำรับของร้าน</p>
+      <div class="card-foot">
+        <div class="price">55 บาท <small>/ แก้วเล็ก</small></div>
+        <div class="add-btn">+</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="badge new">ใหม่</span>
+      <div class="card-art"><span style="font-size:3.6rem">🍑</span></div>
+      <h3>พีชอูหลง เยลลี่</h3>
+      <p class="desc">ชาอูหลงกลิ่นพีชสดชื่น ใส่เยลลี่ผลไม้เพิ่มความสนุกในทุกอึก</p>
+      <div class="card-foot">
+        <div class="price">59 บาท <small>/ แก้วเล็ก</small></div>
+        <div class="add-btn">+</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-art"><span style="font-size:3.6rem">🍫</span></div>
+      <h3>บราวน์ชูการ์ นมสด</h3>
+      <p class="desc">น้ำตาลทรายแดงเคี่ยวเข้ม ราดลายบนนมสดเย็น หวานหอมกำลังดี</p>
+      <div class="card-foot">
+        <div class="price">62 บาท <small>/ แก้วเล็ก</small></div>
+        <div class="add-btn">+</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="badge">ขายดี</span>
+      <div class="card-art"><span style="font-size:3.6rem">🧀</span></div>
+      <h3>ชาเขียวชีสโฟม</h3>
+      <p class="desc">ชาเขียวมัทฉะแท้ ราดชีสโฟมเค็มนวลบนหน้าแก้ว</p>
+      <div class="card-foot">
+        <div class="price">65 บาท <small>/ แก้วเล็ก</small></div>
+        <div class="add-btn">+</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-art"><span style="font-size:3.6rem">🍓</span></div>
+      <h3>สตรอว์เบอร์รี่ ลาเต้</h3>
+      <p class="desc">สตรอว์เบอร์รี่แท้ปั่นสด ผสานความเข้มข้นของนมลาเต้</p>
+      <div class="card-foot">
+        <div class="price">68 บาท <small>/ แก้วเล็ก</small></div>
+        <div class="add-btn">+</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-art"><span style="font-size:3.6rem">🌻</span></div>
+      <h3>ดอกทานตะวัน ฮันนี่</h3>
+      <p class="desc">ชาดอกไม้กลิ่นอ่อน ผสมน้ำผึ้งแท้ ไม่มีคาเฟอีน ดื่มได้ทั้งวัน</p>
+      <div class="card-foot">
+        <div class="price">58 บาท <small>/ แก้วเล็ก</small></div>
+        <div class="add-btn">+</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- size & price table -->
+  <div class="sizes">
+    <div>
+      <h3>เลือกขนาดที่ใช่สำหรับคุณ</h3>
+      <p>ทุกเมนูสามารถอัพไซส์ได้ เพิ่มท็อปปิ้งได้สูงสุด 3 อย่างต่อแก้ว และเลือกความหวานได้ตั้งแต่ 0% ถึง 100%</p>
+    </div>
+    <div class="size-table">
+      <div class="size-row"><span>แก้วเล็ก (16 oz)</span><span>เริ่มต้น 55 บาท</span></div>
+      <div class="size-row"><span>แก้วกลาง (22 oz)</span><span>เริ่มต้น 65 บาท</span></div>
+      <div class="size-row"><span>แก้วใหญ่ (28 oz)</span><span>เริ่มต้น 75 บาท</span></div>
+      <div class="size-row"><span>ท็อปปิ้งเพิ่ม</span><span>+10 บาท / อย่าง</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CUSTOM ORDERS ============ -->
+<section class="custom" id="custom">
+  <div class="custom-grid">
+    <div>
+      <p class="eyebrow" style="color:#fff;opacity:.85;">Custom Orders</p>
+      <h2>สั่งชาสูตรเฉพาะของคุณเอง</h2>
+      <p>อยากได้ความหวานพิเศษ ท็อปปิ้งเยอะ ๆ หรือจัดชุดชาสำหรับงานเลี้ยง คาปิบาร่ายินดีปรับสูตรให้ตรงใจคุณที่สุด</p>
+      <ul class="custom-list">
+        <li>ปรับความหวาน น้ำแข็ง และท็อปปิ้งได้ไม่จำกัด</li>
+        <li>สั่งเป็นชุดสำหรับงานอีเวนต์ ออฟฟิศ หรืองานแต่ง</li>
+        <li>ออกแบบฉลากแก้วพิเศษสำหรับโอกาสของคุณ</li>
+      </ul>
+      <a href="#contact" class="btn-white">ขอใบเสนอราคา</a>
+    </div>
+    <div class="custom-art">
+      <svg width="260" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="120" cy="120" r="110" fill="rgba(255,255,255,0.12)"/>
+        <text x="120" y="145" font-size="90" text-anchor="middle">🎨</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="section-head">
+    <p class="eyebrow">Contact</p>
+    <h2>ทักหาคาปิบาร่าได้เลย</h2>
+    <p>สอบถามเมนู สั่งชุดพิเศษ หรือแค่อยากทักทาย เราพร้อมตอบทุกข้อความ</p>
+  </div>
+  <div class="contact-form">
+    <input type="text" placeholder="ชื่อของคุณ">
+    <input type="text" placeholder="เบอร์โทร หรือ อีเมล">
+    <textarea placeholder="ข้อความถึงร้าน..."></textarea>
+    <button type="button">ส่งข้อความ</button>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">🐹 Capybara Tea</div>
+      <p>ชาไข่มุกโฮมเมด ชงสดทุกแก้ว ส่งต่อความอบอุ่นเหมือนคาปิบาร่าแช่น้ำอุ่นในวันที่เหนื่อยล้า</p>
+    </div>
+    <div class="footer-col">
+      <h4>เมนู</h4>
+      <ul><li>Home</li><li>Shop</li><li>Our story</li><li>Custom Orders</li><li>Contact</li></ul>
+    </div>
+    <div class="footer-col">
+      <h4>ติดต่อ</h4>
+      <ul><li>@capybara.tea</li><li>089-xxx-xxxx</li><li>เปิดทุกวัน 10:00–20:00</li></ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 Capybara Tea. Made with 🧋 and a very calm capybara.</div>
+</footer>
+
+<script>
+  document.querySelectorAll('.tab').forEach(t=>{
+    t.addEventListener('click',()=>{
+      document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+      t.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
